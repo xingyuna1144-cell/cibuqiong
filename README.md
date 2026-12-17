@@ -1,58 +1,23 @@
 # 词不穷
 
-**说句大白话，磨出好提示词。**　[English](README.en.md)
+**说句大白话，磨出好提示词。**　AI阿星 · [English](README.en.md)
 
-[**下载词不穷 · 单文件版**](https://github.com/xingyuna1144-cell/cibuqiong/releases/download/v18.0.0/cibuqiong.html)　｜　[版本说明与备用下载](https://github.com/xingyuna1144-cell/cibuqiong/releases/tag/v18.0.0)　｜　[使用许可](LICENSE)
+[**下载词不穷 · 单文件版**](https://github.com/xingyuna1144-cell/cibuqiong/releases/download/v18.0.0/cibuqiong.html)　｜　[第一次用](docs/start.md)　｜　[首期视频的 4 组提示词](docs/examples.md)　｜　[版本说明](https://github.com/xingyuna1144-cell/cibuqiong/releases/tag/v18.0.0)
 
-下载 `cibuqiong.html`，用电脑浏览器打开。免安装，先看范例不用 Key。改写自己的话需要接入模型，模型费用由你选的服务商收取。
+下载 `cibuqiong.html`，用电脑浏览器打开。**免安装，8 组范例可离线看。** 优化自己的提示词需要接入模型，可能产生费用。
 
-## 一句话，可以怎么改？
+## 一个 HTML 文件，怎样把原话改成提示词？
 
-你写下「**画一只在雨里的猫**」。
+浏览器读入你写的原话，结合改写规则、启用的范例和相关词条，直接请求你选的模型接口。你可以在生成结果上批注、修改，再把提示词交给其他 AI。
 
-猫在躲雨，还是刚好甩了一下身上的水？如果抓住它甩水的那一瞬间，提示词可以这样写。
-
-> 一只猫在雨夜的路灯下甩干身上的水，那一瞬间被高速闪光冻住：几百颗水珠悬在半空炸开，每一颗都像一枚小透镜，折射着路灯的暖光；猫眯着眼，湿毛扬成一圈，背景沉进黑里。
-
-节选自内置范例「雨里的猫」。你可以换掉任何细节。比如想要一张安静的画，就给这句写个批注「猫别动，让它趴在屋檐下看雨」。
-
-词不穷帮你把想法写成提示词。复制给绘图工具出图，交给编程助手写代码，或者发给对话模型继续聊。
-
-## 第一次用
-
-1. **先看效果。** 打开「查看范例」，挑一组看原话和改写。点「带入原话」后还能改，带入时不会调用模型。
-2. **写自己的话。** 点左上角「连接模型」，选服务商，填自己的 API Key 或连接本地模型。回到首页写下想法，点「优化提示词」（`Ctrl + Enter`）。
-3. **改到合意再复制。** 不满意哪一句就点哪一句写批注。想调整整篇也可以一次说清。复制后，把提示词交给你平常用的 AI。
-
-<p>
-  <img src="docs/screenshot.png" width="74%" alt="桌面版首页，输入原话后点优化提示词">
-  <img src="docs/screenshot-mobile-dark.png" width="23%" alt="手机版深色界面，查看范例位于输入框下方">
-</p>
-
-上图是源码构建的文字版。下载的单文件版带有 AI阿星的人物字标，功能相同。
-
-## 想再多试一步
-
-| 想做什么 | 在哪里找 |
+| 想检查什么 | 对应文件 |
 | --- | --- |
-| 告诉它这段话要发给谁 | 展开「改写选项」，选编程、对话、写作或出图。也可以留给模型判断 |
-| 下次沿用同一个项目的要求 | 建立项目档案，改写时按需选用 |
-| 看看改写有没有用 | 在结果的「更多操作」里选「试跑对比」，让模型分别回答原话和改写，自己比较 |
-| 找回先前的版本 | 打开「记录」，按原话查找、收藏或恢复 |
-| 找一个更贴切的词 | 打开「工具」里的词库，或按 `Ctrl + K` 唤起命令搜索 |
-| 换掉内置范例 | 打开「工具」里的范例库，停用某一组，或加上自己的例子 |
+| 提示词怎样组织 | [规则与 8 组范例](src/data/rules.json) · [词库](src/data/lexicon.json) |
+| 请求发给谁 | [服务商和预设](src/app/03.js) · [请求与响应处理](src/app/05.js) |
+| Key 和记录存在哪里 | [浏览器存储](src/app/04.js) · [数据隔离测试](tests/public-data.spec.mjs) |
+| 怎样组合成单文件 | [构建脚本](scripts/build.mjs) · [测试](tests/build.spec.mjs) |
 
-随工具提供 8 组范例，涵盖网页、审论文、减脂、项目简介、雨里的猫、学英语、咖啡店和记账 app。首轮改写默认参考启用的范例，实际结果会因模型和输入而变化。
-
-## 使用前，先知道这三件事
-
-- **费用。** 工具本身免费，不附送 API Key 或模型额度。可选 DeepSeek、OpenAI、Anthropic、本地模型或自定义兼容接口。一次优化可能调用模型多次，「试跑对比」还会分别发送两次请求。实际可用性和价格取决于你的模型与账号。
-- **隐私。** Key 和记录保存在当前浏览器，Key 明文存储。改写会把原话和相关上下文发给你选的服务商或中转。备份不含 Key，可能包含私人原话和档案。共用电脑请留意数据安全，详见[隐私与安全](SECURITY.md)。
-- **接单。** 你可以用它接单、制作和出售商业作品。未经另行书面授权，不能卖软件、套壳收费，或把它做成付费服务。源码依[《词不穷》源码公开许可 1.0](LICENSE)提供。人物、字标等按[品牌说明](BRAND.md)使用。
-
-## 从源码构建
-
-只想使用工具，直接[下载单文件](https://github.com/xingyuna1144-cell/cibuqiong/releases/download/v18.0.0/cibuqiong.html)即可。要修改程序，准备 Node.js 22.12 或更高版本、pnpm 10.28.1 和 Chrome，在项目根目录运行以下命令。
+用 Node.js 22.12 或更高版本、pnpm 10.28.1 和 Chrome，在仓库根目录执行以下命令。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -60,12 +25,35 @@ pnpm build
 pnpm test
 ```
 
-构建生成的 `dist/词不穷.html` 和 `dist/index.html` 内容相同。测试默认使用本机 Chrome，模型请求由测试模拟。源码不含人物字标原图，默认生成文字标题。
+测试使用模拟回复，无需真实 Key。默认生成的 `dist/词不穷.html` 采用文字标题。[了解如何修改和验证](CONTRIBUTING.md)
 
-- [站点设置](site.config.mjs)和[图片规格](brand/README.md)用于修改名字、作者、网址与标识。
-- [界面](src/index.html)、[样式](src/styles/app.css)和[程序](src/app/)由[构建脚本](scripts/build.mjs)组合为单文件。模型接口见 [05.js](src/app/05.js)。
-- [改写规则与范例](src/data/rules.json)和[词库](src/data/lexicon.json)随源码提供。
+### 帮我给火锅店设计一个吉祥物
 
-遇到问题可以[提交 Issue](https://github.com/xingyuna1144-cell/cibuqiong/issues)，附上浏览器版本、操作步骤和脱敏后的报错。请勿贴 Key、完整备份或客户材料。涉及安全问题，请先看[报告方式](SECURITY.md)。
+这 13 个字，我直接发给 ChatGPT，画出了左边那只。再把同一句话交给词不穷，改好后发给 ChatGPT，就有了右边这只。
 
-[更新记录](CHANGELOG.md) · [参与改进](CONTRIBUTING.md) · [使用许可](LICENSE) · AI阿星
+<p align="center"><img src="docs/examples/hotpot.jpg" width="660" alt="左边的吉祥物戴着满满一锅菜，右边的吉祥物把火苗变成头发、锅把变成耳朵"></p>
+
+改写里最打动我的，是「**剪影测试**」这四个字。
+
+> 剪影测试必须过关：只剩一个单色轮廓、缩到指甲盖大小，人一眼就认出是它，并立刻想到这家店的锅。
+
+提示词里没写「火苗」，也没写「锅把」。可现在我知道怎么选了。**要印在外卖袋上，把脸遮住，缩小看，哪只还像一口火锅？** [看剪影和外卖袋](docs/examples.md#hotpot)
+
+这是首期视频里的创作过程。词不穷负责写提示词，图片由 ChatGPT 生成。换个模型，或者再试一次，结果都可能不同。
+
+[3D 粒子圣诞树](docs/examples.md#tree)　·　[两块钱的烤肠广告](docs/examples.md#sausage)　·　[睡在时间上的猫](docs/examples.md#cat)
+
+## 使用前常问的三件事
+
+**用什么模型，花多少钱？** 软件免费，自己接 DeepSeek、OpenAI、Anthropic、本地模型或兼容接口。一次改写可能发出多次请求，费用由你选择的服务商决定。[连接说明和常见报错](docs/start.md#model)
+
+**我的原话会发给谁？** 改写时，浏览器把原话和相关上下文发给你选的模型接口。Key 以明文保存在当前浏览器。请在自己的设备上使用，别把客户材料或密钥贴进反馈。[隐私与安全](SECURITY.md)
+
+**可以接单吗？** 可以。文案、设计、视频、提示词和代码等作品可以收费。未经另行书面授权，不能卖软件、套壳收费，或把工具做成会员权益、付费服务。源码按[《词不穷》源码公开许可 1.0](LICENSE)提供。[人物和标识](BRAND.md)另有使用要求。
+
+## 参与改进
+
+- [报告故障](https://github.com/xingyuna1144-cell/cibuqiong/issues/new?template=bug_report.yml) · [反馈一句改得不好的话](https://github.com/xingyuna1144-cell/cibuqiong/issues/new?template=prompt_feedback.yml) · [安全问题](SECURITY.md)
+- [本地构建与测试](CONTRIBUTING.md) · [改写规则](src/data/rules.json) · [词库](src/data/lexicon.json) · [更新记录](CHANGELOG.md)
+
+源码默认生成文字标题。上方下载的是带 AI阿星人物字标的官方单文件版，两者功能一致。

@@ -1,0 +1,37 @@
+name: 反馈改写效果
+description: 可以正常运行，但提示词丢了要求、加错细节或没有说到点上
+title: "[改写] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里会公开展示。请换成虚构的人名、品牌和数字，只摘出能说明问题的部分。不要粘贴 Key、真实原稿、客户资料、图片或导出文件。
+  - type: input
+    id: context
+    attributes:
+      label: 版本、模型和用途
+      placeholder: "例如 v18.0.0，模型名，发给写作工具，精炼关"
+    validations:
+      required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: 用一句虚构的原话重现
+      placeholder: "给一家只做外卖的面馆写一段介绍。"
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: 改写里哪一句不对？
+      description: 只摘录必要的片段，删除个人信息和客户资料。
+      placeholder: "描写店内灯光和顾客在店内用餐的场景。"
+    validations:
+      required: true
+  - type: textarea
+    id: intent
+    attributes:
+      label: 你希望它保留什么或怎样改？
+      placeholder: "保留只做外卖的限制。可以写打包、面汤分装和送达口感。"
+    validations:
+      required: true

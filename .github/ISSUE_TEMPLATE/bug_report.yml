@@ -1,0 +1,49 @@
+name: 报告使用故障
+description: 打不开、连不上、操作没反应或出现错误
+title: "[故障] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先用虚构内容复现。这里所有人都能看到，别贴 Key、真实客户材料、备份或带账号信息的截图。
+        如果可能涉及数据泄露或其他安全问题，请按 [安全报告方式](https://github.com/xingyuna1144-cell/cibuqiong/blob/main/SECURITY.md) 私下反馈。
+  - type: dropdown
+    id: edition
+    attributes:
+      label: 你用的是哪一版？
+      options:
+        - Releases 里的 cibuqiong.html
+        - 自己从源码构建
+        - 其他来源或不确定
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 发布版本、系统和浏览器
+      placeholder: "例如 v18.0.0，Windows 11，Chrome 版本号"
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: 和模型连接有关吗？
+      description: 如果有关，只写服务商、模型名和是否通过中转。不要粘贴接口地址或 Key。
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 怎样能重现？
+      description: 从打开页面开始，按顺序写出操作步骤。
+      placeholder: |
+        1. 打开下载的文件
+        2. 点「查看范例」，选择「雨里的猫」
+        3. 点「带入原话」
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: 你期待看到什么，实际发生了什么？
+      description: 如果有报错，可以写去掉个人信息的错误提示或状态码。
+    validations:
+      required: true

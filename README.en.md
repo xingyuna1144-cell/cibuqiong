@@ -1,42 +1,51 @@
 # 词不穷 · Cibuqiong
 
-**Turn a rough idea into a prompt you can use.**　[中文](README.md)
+**Turn a rough idea into a prompt you can use.**　AI阿星 · [中文](README.md)
 
-[**Download cibuqiong.html**](https://github.com/xingyuna1144-cell/cibuqiong/releases/download/v18.0.0/cibuqiong.html) · [Release notes](https://github.com/xingyuna1144-cell/cibuqiong/releases/tag/v18.0.0) · [License](LICENSE)
+[**Download cibuqiong.html**](https://github.com/xingyuna1144-cell/cibuqiong/releases/download/v18.0.0/cibuqiong.html) · [Release notes](https://github.com/xingyuna1144-cell/cibuqiong/releases/tag/v18.0.0) · [Four examples from the video](docs/examples.md) · [License](LICENSE)
 
-Open the file in a desktop browser. The interface is in Chinese. You can explore eight examples offline. To rewrite your own prompts, connect a model using your API key or a compatible local endpoint.
+Open the file in a desktop browser. The interface is in Chinese. You can explore eight examples offline. To rewrite your own prompts, connect a model. Provider fees may apply.
 
-## What changes?
+### “Design a mascot for a hot pot restaurant.”
 
-Suppose you start with “Draw a cat in the rain.” Is it sheltering under the eaves or shaking the water off its coat? Which moment should the image capture?
+I gave that one sentence to ChatGPT and got the mascot on the left. Then I used Cibuqiong to rewrite it and sent the new prompt to ChatGPT. The result is on the right.
 
-> A cat shakes rain from its fur under a streetlight at night. A burst of flash freezes hundreds of droplets in midair, each a tiny lens catching the warm light. The cat squints, wet fur fanning out against the dark.
+<p align="center"><img src="docs/examples/hotpot.jpg" width="660" alt="The first mascot wears a pot of food. The second has flame-shaped hair and pot handles for ears."></p>
 
-This is a translated excerpt from the built-in example **雨里的猫**. You can select a sentence and ask for something different, like “Keep the cat still, watching the rain from under the eaves.” Copy the finished prompt into the image, video, writing or coding tool of your choice.
+What stood out in the rewrite was the **silhouette test**. Here is a translation of that line.
 
-## First steps
+> Reduce it to a single-color silhouette the size of a fingernail. People should recognize the mascot at a glance and immediately think of the restaurant’s hot pot.
 
-1. Open **查看范例** (Examples). Choose a pair, then click **带入原话** to put the original into the editor. This step makes no model request.
-2. Click **连接模型** (Connect model). Choose DeepSeek, OpenAI, Anthropic, a local model or a compatible custom endpoint. Use an API key for remote services that require one.
-3. Enter your idea. Use **改写选项** to choose the target tool or output language. Click **优化提示词** or press `Ctrl + Enter`.
-4. Annotate any sentence or request a revision to the whole prompt, then copy the result. Open **记录** for previous versions and **工具** for the glossary and example library.
+The prompt never specified flames or handles. It gave me a way to choose a design. Cover the faces and shrink the two mascots down to the size of a logo on a takeaway bag. Which one still looks like a pot?
 
-<p>
-  <img src="docs/screenshot.png" width="74%" alt="Desktop prompt editor with an empty input field">
-  <img src="docs/screenshot-mobile-dark.png" width="23%" alt="Mobile editor in dark mode">
-</p>
+These images come from the first video. Cibuqiong wrote the prompt and ChatGPT produced the images. The [original Chinese prompts](docs/examples.md) also cover a 3D particle Christmas tree, a two-yuan sausage commercial and a cat sleeping on a lock-screen clock. Results vary by model and run.
 
-These screenshots show the text-only branding of a source build. The official HTML download includes the original illustrated wordmark. Both builds have the same features.
+## Try it
 
-## Costs, privacy and licensing
+1. **Download one file.** If the link above fails, open [Releases](https://github.com/xingyuna1144-cell/cibuqiong/releases/tag/v18.0.0) and choose `cibuqiong.html` under **Assets**. The two “Source code” archives are for developers.
+2. **Try an example offline.** Click **查看范例** (Examples) → **雨里的猫** (Cat in the rain) → **带入原话** (Use original). The original sentence appears in the editor. No request is sent.
+3. **Connect a model.** Click **连接模型** (Connect model). Select DeepSeek, OpenAI, Anthropic, a local model such as Ollama, or a compatible custom endpoint. Check the endpoint, enter your model name and supply your own API key if required.
+4. **Rewrite.** Enter your idea and click **优化提示词** or press `Ctrl + Enter`. The **全开** control in the video is absent from this edition. Use **改写选项** (Options) to select a target or output language.
+5. **Refine.** Click a sentence to request a change. Copy the finished prompt into your preferred writing, coding, image or video tool.
 
-- The tool is free to download. It includes no model credits. A rewrite can make multiple requests. **试跑对比** sends the original and rewritten prompts in two separate requests. Your provider may charge for each call.
-- The app stores your key in plain text in browser storage. Rewrites send your text and the relevant context to the endpoint you select. Backups exclude keys but may contain private drafts. See [security and privacy](SECURITY.md).
-- You may use the tool for paid client work and sell the work you create. Selling the software, charging for a rebranded copy, or offering its functionality as a paid service requires separate written permission. The [Chinese license](LICENSE) contains the full terms. [Artwork and branding](BRAND.md) are reserved.
+<details>
+<summary>View the official single-file build</summary>
+
+![Desktop editor with the example input, the model selector on the top left and the rewrite button below the text field](docs/first-run.png)
+
+The [source build](CONTRIBUTING.md) uses a text heading. The official download includes the illustrated wordmark. Both have the same features.
+
+</details>
+
+## Costs, data and licensing
+
+- The tool is free. A rewrite can make multiple requests. **试跑对比** runs two additional requests where available. There is no image generation in this app.
+- Your browser sends prompts and relevant context to your chosen endpoint. API keys are stored in **plain text** in the browser. Use a trusted device. Backups exclude provider keys but may include private prompts, annotations and project details. See [Security](SECURITY.md).
+- You can charge for creative work, including prompts, code, designs and videos. Selling this software, repackaging it for a fee or charging for access requires separate written permission. The project is **source-available**. The [Chinese license](LICENSE) governs use, modification and redistribution. [Brand assets](BRAND.md) are reserved.
 
 ## Build from source
 
-Use Node.js 22.12 or newer, pnpm 10.28.1 and Chrome.
+Use Node.js 22.12 or later and pnpm 10.28.1. Tests run against the built file in a locally installed Chrome browser. Model calls are mocked.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -44,6 +53,6 @@ pnpm build
 pnpm test
 ```
 
-The build generates identical `dist/词不穷.html` and `dist/index.html` files. Tests mock model responses. For modified distributions, change [site.config.mjs](site.config.mjs), use [your own artwork](brand/README.md), describe your changes and include the license.
+The build produces `dist/词不穷.html` and an identical `dist/index.html`. Before publishing a modified version, change the name, author and artwork and identify your modifications.
 
-[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Report a bug](https://github.com/xingyuna1144-cell/cibuqiong/issues) · AI阿星
+[Report a bug](https://github.com/xingyuna1144-cell/cibuqiong/issues/new?template=bug_report.yml) · [Suggest a better rewrite](https://github.com/xingyuna1144-cell/cibuqiong/issues/new?template=prompt_feedback.yml) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
