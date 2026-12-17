@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="zh-CN" class="boot" data-store-prefix="cbq-public.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<!-- 等到 #work 开头再画第一帧，此时顶栏、输入框与草稿都已就位。网慢时不会先画半截，再被后到的部分挤开 -->
+<link rel="expect" href="#work" blocking="render">
+<meta name="theme-color" content="#F8F6F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191920" media="(prefers-color-scheme: dark)">
+<meta name="claude:search" content="词不穷 · 提示词改写器。写下原话，按需选择领域、语言、档案和精炼。可离线查看八组内置范例。接入模型后可改写、批注和试跑对比。">
+<!--@head-->
+<script>/* 选过深浅色的人：第一帧之前就换好，不先闪一下另一种颜色（同 21.js 的 applyTheme） */try{var t=JSON.parse(localStorage.getItem(document.documentElement.dataset.storePrefix+'cfg')).theme;if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>/*@styles*/</style>
+<noscript><style>.boot #intro,.boot .foot{visibility:visible}</style></noscript>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.25"/><path d="M12 7.5V12l3 1.75"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.6C10.4 5.3 8.2 4.6 4 4.6v13.2c4.2 0 6.4.7 8 2 1.6-1.3 3.8-2 8-2V4.6c-4.2 0-6.4.7-8 2z"/><path d="M12 6.6v13.2"/></symbol>
+<symbol id="i-stack" viewBox="0 0 24 24"><path d="M7.5 3.75h9"/><path d="M5.75 6.75h12.5"/><rect x="4" y="9.75" width="16" height="10.5" rx="2"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7.5h8.5M16.5 7.5H20M4 16.5h3.5M11.5 16.5H20"/><circle cx="14.5" cy="7.5" r="2"/><circle cx="9.5" cy="16.5" r="2"/></symbol>
+<symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M10.5 10h.01M14 10h.01M17 10h.01M7.5 14h9"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12.5 20H20"/><path d="M16.5 3.6a2.1 2.1 0 0 1 3 3L7.2 18.9 3.5 20l1.1-3.7z"/></symbol>
+<symbol id="i-diff" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="7" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="7" height="15" rx="1.5"/><path d="M6 9h2M16 9h2M16 12h2"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4h11a1 1 0 0 1 1 1v15l-6.5-4-6.5 4V5a1 1 0 0 1 1-1z"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v5.2L5.3 17.6A2 2 0 0 0 7 20.5h10a2 2 0 0 0 1.7-2.9l-5.2-8.9V3.5"/><path d="M7.6 14.5h8.8"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/></symbol>
+<symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M8.6 16.4a4.8 4.8 0 0 1 6.8 0"/><path d="M5.2 12.9a9.6 9.6 0 0 1 4.6-2.5"/><path d="M18.8 12.9a9.6 9.6 0 0 0-2.1-1.5"/><path d="M2 9.3a14.6 14.6 0 0 1 4.3-2.8"/><path d="M22 9.3A14.6 14.6 0 0 0 10.7 5.1"/><path d="M12 19.8h.01"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.3a2 2 0 0 1 3.4 0l7.4 12.8a2 2 0 0 1-1.7 3H4.6a2 2 0 0 1-1.7-3z"/><path d="M12 9.5v4.5M12 17h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.9h.01"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4"/><path d="M10.9 12.6L19.5 4M16 7.5l2.5 2.5M13.5 10l2 2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-penNib" viewBox="0 0 24 24"><path d="m13 6-8 3-2 12 12-2 3-8m-5-5 3-3 5 5-3 3zM4 20l6-6"/><circle cx="11.5" cy="12.5" r="1.6"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 32 26"><g stroke="none"><path fill="currentColor" d="M2 19 11 6.4 19 6 31 1l-7 13.6 2 8.5-12-3.6-9 3.4 1.4-4.5z"/><path fill="var(--bg)" d="m4 18 11-4 14.5-12-7 10.5 2 8-11.3-3zM13 7l5-.4-6 6-8 4z"/><path fill="var(--seal)" d="M9.6 17Q14 7 27 3 15 9 14 15zM19 10.3c0 3.6 1 4 4 4.3-3.2.6-3.7 1-4 4-.6-3.5-1-3.6-4.2-4 3.4-.5 3.6-1 4.2-4.3Z"/></g></symbol>
+</defs></svg>
+<a class="skip" href="#input">跳到输入框</a>
+<div class="netbar" id="netbar" role="status" hidden><svg class="ico" aria-hidden="true"><use href="#i-wifi-off"/></svg><span>已离线。写下的字都留在这台浏览器里，连上网再改写。</span></div>
+<header class="top" id="top">
+  <div class="top-in">
+    <button class="route" id="connect" type="button" aria-haspopup="dialog" title="选择模型与服务商"><svg class="ico" aria-hidden="true"><use href="#i-paper"/></svg><span id="routeName">连接模型</span><span class="caretDown" aria-hidden="true"></span></button>
+    <nav class="tnav" aria-label="工具">
+      <button class="tbtn" id="openHist" type="button" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span class="tl">记录</span></button>
+      <details class="toolbox" id="toolbox">
+        <summary class="tbtn" aria-label="工具" title="词库、范例库、搜索和快捷键"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span class="tl">工具</span></summary>
+        <div class="toolMenu">
+      <button class="tbtn" id="openWords" type="button" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span class="tl">词库</span></button>
+      <button class="tbtn" id="openEx" type="button" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-stack"/></svg><span class="tl">范例库</span></button>
+    <button class="cmdbtn" id="openCmd" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="cmdtx">搜索</span><kbd id="cmdKbd" aria-hidden="true">Ctrl K</kbd></button>
+      <button class="tbtn" id="openKeys" type="button" aria-haspopup="dialog" aria-keyshortcuts="?"><svg class="ico" aria-hidden="true"><use href="#i-keyboard"/></svg><span class="tl">快捷键</span></button>
+        </div>
+      </details>
+      <button class="tbtn" id="openSet" type="button" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg><span class="tl">设置</span></button>
+    </nav>
+  </div>
+  <p class="storenote" id="storeNote" hidden>这里的记录关掉页面就会清空。</p>
+</header>
+
+<main class="layout" id="main">
+  <section class="left" aria-labelledby="hTitle">
+    <div class="painting">
+      <h1 id="hTitle"><button type="button" class="brand" id="home" title="回到输入框"><span class="seal seal1" aria-hidden="true"><i>词</i></span><span class="bname">词不穷</span><span class="vh">，回到输入框</span></button></h1>
+      <p id="sub">说句大白话，磨出好提示词。</p>
+    </div>
+    <div class="composer" id="composer">
+      <div class="chd"><label class="clab" for="input">原话</label><span class="ccount" id="count" aria-hidden="true"></span><button type="button" id="clearDraft" class="link" hidden>清空</button></div>
+      <textarea id="input" rows="3" placeholder="想让 AI 做什么？半个念头也行。" autocomplete="off" aria-describedby="sub"></textarea>
+      <div class="writingFoot">
+        <button id="tuneMore" class="inkBtn" type="button" aria-controls="opts" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg>改写选项<span class="caretDown" aria-hidden="true"></span></button>
+        <span id="chosen" hidden></span>
+        <div class="gorow"><button class="primary go soft" id="go" type="button" aria-keyshortcuts="Control+Enter Meta+Enter"><svg class="ico gi" aria-hidden="true"><use href="#i-stop"/></svg><span id="goLabel">优化提示词</span><kbd id="goKbd" aria-hidden="true"></kbd><svg class="ico next" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button></div>
+      </div>
+      <div id="opts" hidden>
+      <div class="pills" id="pills" role="group" aria-label="改写设置">
+        <button class="pill" type="button" data-p="Target" aria-expanded="false" aria-controls="pTarget"><span class="pk">发给</span><span class="pv" id="pvTarget">自动</span></button>
+        <button class="pill" type="button" data-p="Level" hidden aria-expanded="false" aria-controls="pLevel"><span class="pk">野心</span><span class="pv" id="pvLevel"></span></button>
+        <button class="pill" type="button" data-p="Dom" aria-expanded="false" aria-controls="pDom"><span class="pk">领域</span><span class="pv" id="pvDom">自动</span></button>
+        <button class="pill" type="button" data-p="Card" aria-expanded="false" aria-controls="pCard"><span class="pk">档案</span><span class="pv" id="pvCard">不带</span></button>
+        <button class="pill" type="button" data-p="Len" hidden aria-expanded="false" aria-controls="pLen"><span class="pk">篇幅</span><span class="pv" id="pvLen"></span></button>
+        <label class="pill tog" id="verifyPill" hidden title="打开后加一两句做到的标志，你拿到结果能自己核对"><input type="checkbox" id="verify"><span class="pk">验收</span><span class="pv" id="pvVerify">关</span></label>
+        <button class="pill" type="button" data-p="Lang" aria-expanded="false" aria-controls="pLang"><span class="pk">语言</span><span class="pv" id="pvLang">跟随原话</span></button>
+        <label class="pill tog" id="jlPill"><input type="checkbox" id="jl" aria-describedby="jlTip"><span class="pk">精炼</span><span class="pv" id="pvJl" aria-hidden="true">关</span></label><span class="vh" id="jlTip"></span>
+        <button class="pill ghost" type="button" data-p="Preset" hidden aria-expanded="false" aria-controls="pPreset"><span class="pk">常用组合</span><span class="pv" id="pvPreset"></span></button>
+      </div>
+      <div class="opanel" id="pTarget" hidden>
+        <div class="seg" id="segTarget" role="radiogroup" aria-label="发给哪类 AI"></div>
+        <p class="odesc" id="dTarget"></p>
+      </div>
+      <div class="opanel" id="pLevel" hidden>
+        <div class="seg lv" id="segLevel" role="radiogroup" aria-label="野心"></div>
+        <p class="odesc" id="dLevel"></p>
+      </div>
+      <div class="opanel" id="pDom" hidden>
+        <div class="domtop"><button class="chip" id="domAuto" type="button" aria-pressed="true">自动识别</button><p class="odesc" id="dDom"></p></div>
+        <div class="lexcats" id="domCats" role="tablist" aria-label="领域"></div>
+        <div class="lexdom" id="domList" role="group" aria-label="细分领域"></div>
+      </div>
+      <div class="opanel" id="pCard" hidden>
+        <div class="cardpick" id="segCard" role="radiogroup" aria-label="带哪张项目档案"></div>
+        <p class="odesc" id="dCard"></p>
+        <p class="cardprev" id="cardPrev" hidden></p>
+        <div class="wtools"><button class="btn2" id="cardNew" type="button">新建档案</button><button class="btn2" id="cardMgr" type="button">管理档案</button></div>
+      </div>
+      <div class="opanel" id="pLen" hidden>
+        <div class="seg" id="segLen" role="radiogroup" aria-label="篇幅"></div>
+        <p class="odesc" id="dLen"></p>
+      </div>
+      <div class="opanel" id="pLang" hidden>
+        <div class="seg" id="segLang" role="radiogroup" aria-label="提示词用什么语言"></div>
+        <p class="odesc" id="dLang"></p>
+      </div>
+      <div class="opanel" id="pPreset" hidden>
+        <div class="presets" id="presetList"></div>
+        <form class="pform" id="presetForm"><input id="presetName" maxlength="16" placeholder="给现在这组设置起个名字" autocomplete="off" aria-label="常用组合的名字"><button class="btn2" type="submit">存为常用</button></form>
+        <p class="odesc" id="dPreset"></p>
+      </div>
+      </div>
+    </div>
+    <p class="hint" id="emptyHint" role="alert" hidden><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>先写一句你想让 AI 做的事。</span></p>
+      <div class="live" id="live" hidden>
+        <div class="lrow" id="liveDom"></div>
+        <div class="lrow" id="liveSug"></div>
+        <div class="lrow" id="liveCard" hidden></div>
+      </div>
+      <script>/* 程序接手前，先把这几样摆成接手后的样子，接手时不跳：快捷键提示（同 02.js 的 isMac）；上回选项那一排的字（23.js 的 renderOptions 存的）；上次没发出去的那句话、输入框高度（同 30.js 的 autoGrow）和下面「可能相关」那一行（28.js 的 renderLive 存的） */(function(){var i=document.getElementById('input'),g=document.getElementById('go');document.getElementById('goKbd').textContent=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent||'')?'⌘ ↵':'Ctrl ↵';try{var S=localStorage,N=document.documentElement.dataset.storePrefix,P=JSON.parse(S.getItem(N+'pv')),t=document.querySelectorAll('#pills .pv'),c=document.querySelectorAll('#pills .pill'),n;if(P&&P.t&&P.c&&P.t.length===t.length&&P.c.length===c.length){for(n=0;n<t.length;n++)t[n].textContent=P.t[n];for(n=0;n<c.length;n++)c[n].className=P.c[n]}var d=JSON.parse(S.getItem(N+'draft'));if(typeof d==='string'&&d&&!i.value){var L=JSON.parse(S.getItem(N+'live')),lv=document.getElementById('live');if(L&&L.v===d&&typeof L.h==='string'){lv.innerHTML=L.h;lv.hidden=false}i.value=d;i.style.height='auto';i.style.height=Math.min(320,Math.max(92,i.scrollHeight+2))+'px';if(d.trim())g.classList.remove('soft')}}catch(e){}})()</script>
+  </section>
+
+  <section class="right" id="work" aria-label="结果">
+    <div id="keycard" class="keycard" role="region" aria-labelledby="kcTitle" hidden>
+      <div class="kcicon" aria-hidden="true"><svg class="ico"><use id="kcIco" href="#i-key"/></svg></div>
+      <h2 id="kcTitle" tabindex="-1">先接上一个模型</h2>
+      <p id="kcText">使用自己的模型服务。Key 会保存在这台浏览器中，改写可能多次调用模型，费用由服务商计收。</p>
+      <div class="krow" id="kcRow">
+        <select id="kcProv" aria-label="服务商"></select>
+        <input id="kcKey" type="password" placeholder="粘贴 API Key" autocomplete="off" aria-label="API Key">
+      </div>
+      <div class="kact" id="kcAct">
+        <button class="primary" id="kcSave" type="button">保存并改写</button>
+        <button class="btn2" id="kcMore" type="button">更多设置</button>
+        <a class="link" id="kcGet" target="_blank" rel="noopener noreferrer" href="#">去哪拿 Key<span class="vh">（在新窗口打开）</span></a>
+      </div>
+      <p class="small" id="kcNote"></p>
+      <button id="kcCancel" class="link" type="button">返回原话</button>
+    </div>
+
+    <div id="intro">
+      <div id="starter"><button id="tryOne" type="button"><svg class="ico" aria-hidden="true"><use href="#i-penNib"/></svg>试写一句<span>画一只在雨里的猫</span></button></div>
+      <details id="gallery"><summary>查看范例<span class="vh">，共 8 组</span></summary>
+      <div class="exhead"><h2 id="exH" class="vh">内置范例</h2><div class="tabs" id="exTabs" role="tablist" aria-labelledby="exH"></div></div>
+      <div class="excard" id="exCard" role="tabpanel"></div>
+      </details>
+      <details id="recentsBox" hidden><summary>最近使用</summary>
+      <div class="recent" id="recent" hidden>
+        <div class="shead"><h2>最近改写</h2><button class="link" id="recentAll" type="button">全部记录</button></div>
+        <ul class="rlist" id="recentList"></ul>
+        <div id="recentWordsBox"><div class="shead"><h2>最近学到的词</h2></div><div class="wchips" id="recentWords"></div></div>
+      </div>
+      </details>
+
+    </div>
+
+    <div id="result" hidden>
+      <div class="rhead">
+      <div class="readback">
+        <button id="backToText" class="orig" type="button"><span class="tag">原话</span><span id="origText"></span><span class="revise">调整</span></button>
+        <button id="newLine" type="button">＋ 新一笔</button>
+        <div id="runActions"></div>
+      </div>
+        <div class="vbar" id="vers" role="group" aria-label="版本"></div>
+      </div>
+      <div id="single">
+        <div class="posrow" id="posRow" hidden></div>
+        <div class="judge" id="judge"></div>
+        <section class="sec diagsec" id="diagSec" hidden><h3>改了哪里</h3><ul class="diag" id="diag"></ul></section>
+        <div class="steptabs" id="stepTabs" role="tablist" aria-label="两张提示词" hidden>
+          <button type="button" role="tab" id="stWish" aria-selected="true" aria-controls="card"><b>① 许愿</b><small>交给干活的 AI</small></button>
+          <button type="button" role="tab" id="stRev" aria-selected="false" aria-controls="revCard"><b>② 复核</b><small>交回后请另一个 AI 检查</small></button>
+        </div>
+        <article class="card sheet" id="card" aria-labelledby="cardTtl">
+          <div class="runline" id="runline" hidden></div>
+          <div class="chead">
+            <h2 class="ttl" id="cardTtl">提示词</h2>
+            <span class="wc" id="wordCount"></span>
+            <span class="annhint" id="annHint" hidden><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>点一句或选一段，就能批注</span>
+
+          </div>
+          <div id="phase" class="phase" hidden></div>
+          <div class="ptext" id="out"></div>
+          <div id="skel" class="skel" hidden aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <textarea id="editBox" hidden aria-label="编辑提示词"></textarea>
+          <div id="notice" class="notice" hidden></div>
+          <div class="cact" id="cact">
+            <div class="actionLine">
+              <button type="button" class="inkBtn" id="toggleActions" aria-expanded="false" aria-controls="resultMore">更多操作<span aria-hidden="true" class="caretDown"></span></button>
+              <span id="attachedState" hidden>已附材料</span>
+            <button class="primary" id="copy" type="button" aria-keyshortcuts="C"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button>
+            <button class="primary" id="editSave" type="button" hidden>保存为新版本</button>
+            <button class="btn2" id="editCancel" type="button" hidden>取消</button>
+            </div>
+            <span class="fillhint" id="fillHint"></span>
+            <span class="fillhint" id="useHint"></span>
+            <div id="resultMore" hidden>
+            <div class="tools" id="tools" role="group" aria-label="这一版">
+              <button class="ib" id="trialBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-flask"/></svg><span>试跑对比</span></button>
+              <button class="ib" id="diffBtn" type="button" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-diff"/></svg><span>对比上一版</span></button>
+              <button class="ib" id="exBtn" type="button" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-bookmark"/></svg><span>进范例库</span></button>
+              <button class="ib" id="editBtn" type="button" aria-keyshortcuts="E"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg><span>编辑</span></button>
+              <button class="ib" id="favBtn" type="button" aria-pressed="false" aria-keyshortcuts="S"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><span>收藏</span></button>
+                        <a class="btn2 openx" data-app="claude" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">在 Claude 打开<svg class="ico" aria-hidden="true"><use href="#i-external"/></svg><span class="vh">（新窗口）</span></a>
+            <a class="btn2 openx" data-app="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">在 ChatGPT 打开<svg class="ico" aria-hidden="true"><use href="#i-external"/></svg><span class="vh">（新窗口）</span></a>
+            </div>
+          <section class="attachsec" id="attachSec" hidden aria-label="材料">
+            <ul class="attach" id="attach" hidden></ul>
+            <details class="attbox" id="attBox"><summary>要交给 AI 的材料贴在这里，复制时原样接在后面</summary><textarea id="attText" rows="4" placeholder="比如报错全文、现在的数据、相关代码；写东西就贴写给谁看、你自己的经历和数字、你的看法。别贴密码和密钥。" aria-label="附上的材料"></textarea></details>
+          </section>
+            </div>
+          </div>
+          <p class="nexthint" id="nextHint" hidden>做完对不对一眼看不出。拿到结果后，点上面的「② 复核」，交给另一个 AI 拿原始材料逐条查。</p>
+          <div class="tray" id="refineSec">
+            <ol class="pend" id="pend" aria-label="待改的批注"></ol>
+            <form class="rform" id="rform"><input id="rinput" placeholder="还想怎么改？" autocomplete="off" aria-label="还想怎么改"><button class="btn2" id="rgo" type="submit">改</button></form>
+            <div class="qrow"><div class="chips" id="chips"></div><div class="chips q" id="qchips"></div></div>
+          </div>
+        </article>
+        <article class="card" id="revCard" hidden>
+          <div class="chead"><span class="ttl">复核提示词</span></div>
+          <p class="revlead" id="revLead"></p>
+          <div class="revfocus"><span class="tag">这次重点</span><span id="revFocus"></span></div>
+          <label class="lab2" for="revRes">① 交回的结果</label>
+          <textarea id="revRes" rows="5" placeholder="把干活的 AI 最后交回的说明或结果贴在这里。它中途问过你的问题和你的回答，也一起贴上。" aria-label="① 交回的结果"></textarea>
+          <details class="attbox" id="revFull"><summary>看整张复核提示词</summary><div class="revtext" id="revText"></div></details>
+          <div class="cact">
+            <button class="primary" id="revCopy" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>复制复核提示词</span></button>
+            <a class="btn2 openr" data-app="claude" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">在 Claude 打开<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+            <a class="btn2 openr" data-app="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">在 ChatGPT 打开<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+            <span class="fillhint" id="revHint"></span>
+          </div>
+          <details class="attbox revback" id="revBackBox"><summary>复核交回后，贴回 ① 的对话</summary>
+            <textarea id="revBack" rows="3" placeholder="把复核结论贴在这里" aria-label="复核结论"></textarea>
+            <div class="cact"><button class="btn2" id="backCopy" type="button">复制，贴回 ① 的对话</button><span class="fillhint">开头会带一句：复核也可能错，让原来的 AI 逐条核实再改。</span></div>
+          </details>
+        </article>
+        <details class="insights" id="insights" hidden>
+          <summary id="insightsTitle">行话和补充</summary>
+          <div class="itabs" role="tablist" aria-label="补充">
+            <button type="button" role="tab" id="itMore" aria-controls="moreSec">还可以要<span class="n" id="nMore"></span></button>
+            <button type="button" role="tab" id="itWords" aria-controls="wordsSec">这次用到的行话<span class="n" id="nWords"></span></button>
+            <button type="button" role="tab" id="itNotes" aria-controls="notesSec">附注<span class="n" id="nNotes"></span></button>
+          </div>
+          <div class="ipanel" id="moreSec" role="tabpanel" aria-labelledby="itMore"><p class="secnote">这一类作品里讲究、你没提到的东西。想要哪样，点「加上」。</p><ul class="words more" id="more"></ul></div>
+          <div class="ipanel" id="wordsSec" role="tabpanel" aria-labelledby="itWords" hidden><ul class="words" id="words"></ul></div>
+          <div class="ipanel" id="notesSec" role="tabpanel" aria-labelledby="itNotes" hidden><div class="notes" id="notes"></div></div>
+        </details>
+        <section class="sec" id="trialSec" hidden>
+          <h3>试跑对比</h3>
+          <div id="trial"></div>
+        </section>
+      </div>
+      <div id="cmpBox" hidden>
+        <div class="judge"><b>三档对比</b><span>同一句原话，稳、野、疯各写一版，挑一版接着改。</span><button class="link" id="cmpBack" type="button">返回</button></div>
+        <div class="cmp" id="cmp"></div>
+      </div>
+    </div>
+  </section>
+  <span class="vh" id="sgTip">回车批注这一句，上下方向键换句</span>
+  <div class="pop" id="pop" role="tooltip" hidden></div>
+  <div class="selbar" id="selBar" hidden><button id="selAnn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>批注这段</button></div>
+  <div class="mbar" id="mbar">
+    <button class="primary" id="mGo" type="button">改写</button>
+    <button class="primary redo" id="mAnn" type="button" hidden>按批注改</button>
+    <button class="primary" id="mCopy" type="button" hidden>复制</button>
+    <a class="btn2 openx" id="mOpen" data-app="claude" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer" hidden>在 Claude 打开<span class="vh">（新窗口）</span></a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span id="privacy">记录保存在本机。改写时，原话会发给你选择的服务商。</span>
+    <button class="link" id="openRules" type="button" aria-haspopup="dialog">看词不穷怎么改</button>
+    <button class="link" id="openLicense" type="button" aria-haspopup="dialog">使用许可</button>
+    <!--@links-->
+    <span class="ver"><!--@edition--></span>
+  </div>
+</footer>
+
+<div class="anndock" id="annDock" role="region" aria-label="待改的批注" hidden><span>已批 <b id="annDockN">1</b> 处，还没改</span><button class="primary redo" id="annDockGo" type="button">按批注改<kbd id="annDockKbd" aria-hidden="true">Ctrl ↵</kbd></button></div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="drawer" id="dHist" role="dialog" aria-modal="true" aria-labelledby="dHistT" hidden>
+  <div class="dh"><h2 id="dHistT">记录</h2><button class="x" type="button" data-close aria-label="关闭"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="db">
+    <input class="search" id="hSearch" type="search" placeholder="搜原话或提示词" aria-label="搜索记录">
+    <div class="dtabs tabs" role="tablist" aria-label="范围"><button type="button" role="tab" id="hAll" aria-selected="true">全部</button><button type="button" role="tab" id="hFav" aria-selected="false">收藏</button></div>
+    <ul class="hlist" id="hList"></ul>
+    <p class="empty" id="hEmpty" hidden></p>
+  </div>
+</div>
+
+<div class="drawer" id="dWords" role="dialog" aria-modal="true" aria-labelledby="dWordsT" hidden>
+  <div class="dh"><h2 id="dWordsT">词库</h2><button class="x" type="button" data-close aria-label="关闭"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="db">
+    <div class="dtabs tabs wtabs" role="tablist" aria-label="词库和词本"><button type="button" role="tab" id="wtLex" aria-selected="true">词库</button><button type="button" role="tab" id="wtMine" aria-selected="false">我的词本</button></div>
+    <div id="lexMain">
+      <input class="search" id="lSearch" type="search" placeholder="搜叫法、中文名或大白话，比如：错落 卡片" aria-label="搜索词库">
+      <div class="lextools">
+        <label class="lnew"><input type="checkbox" id="lNewOnly">只看新词</label>
+        <label class="lnew"><input type="checkbox" id="lCollectedOnly">创作选词</label>
+        <span id="lBadN"></span>
+      </div>
+      <p class="small lexnote" id="lexNote"></p>
+      <div class="lexcats" id="lCats" role="group" aria-label="类别"></div>
+      <div class="lexdom" id="lDoms" role="group" aria-label="领域"></div>
+      <div class="ldh" id="lHead" hidden></div>
+      <details class="lcard" id="lCard" open hidden></details>
+      <div class="lexlist" id="lList"></div>
+      <p class="empty" id="lEmpty" hidden>没有搜到。换个说法试试，比如用大白话描述你想要的效果。</p>
+    </div>
+    <div id="mineMain" hidden>
+      <div id="wMain">
+        <input class="search" id="wSearch" type="search" placeholder="搜词或解释" aria-label="搜索词本">
+        <div class="wtools"><button class="btn2" id="wReview" type="button">复习 10 个</button><button class="btn2" id="wCopyAll" type="button">复制全部</button></div>
+        <div class="wlist" id="wList"></div>
+        <p class="empty" id="wEmpty" hidden>改写时遇到的行内词会收在这里。</p>
+      </div>
+      <div id="wRev" hidden></div>
+    </div>
+  </div>
+</div>
+
+<div class="drawer" id="dEx" role="dialog" aria-modal="true" aria-labelledby="dExT" hidden>
+  <div class="dh"><h2 id="dExT">范例库</h2><button class="x" type="button" data-close aria-label="关闭"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="db">
+    <p class="small">改写时，模型照着这些范例的高度来写。你在结果上点「进范例库」的排在最前面，内置的跟在后面，一次最多用 10 条。不想用的内置范例点「停用」。</p>
+    <ul class="exlib" id="exList"></ul>
+  </div>
+</div>
+<div class="drawer" id="dCards" role="dialog" aria-modal="true" aria-labelledby="dCardsT" hidden>
+  <div class="dh"><h2 id="dCardsT">项目档案</h2><button class="x" type="button" data-close aria-label="关闭"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="db">
+    <p class="small">每个项目一张短卡：在做什么、给谁看、做到什么水准、对标谁、几个自己人才用的词。改写前在输入框下面的「档案」里选一张，它只当背景，帮模型对准这个项目的行话、标准和对手，不往提示词里加你原话没提的事。不选就不带。两百字以内最好，太长模型会把它当成任务。</p>
+    <p class="status" id="cardUndo" role="status"></p>
+    <ul class="pcards" id="cardList"></ul>
+    <p class="empty" id="cardEmpty" hidden>还没有档案。点下面的「新建档案」写第一张。</p>
+    <div class="wtools"><button class="btn2" id="cardAdd" type="button">新建档案</button></div>
+  </div>
+</div>
+<div class="drawer" id="dSet" role="dialog" aria-modal="true" aria-labelledby="dSetT" hidden>
+  <div class="dh"><h2 id="dSetT">设置</h2><button class="x" type="button" data-close aria-label="关闭"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="db">
+    <p class="status" id="setStatus"></p>
+    <div class="field"><label for="sProv">用哪个模型来改写</label><select id="sProv"></select></div>
+    <div id="sTierBox" class="field" hidden>
+      <label for="sTier">claude.ai 内置模型的档位</label>
+      <select id="sTier"><option value="complex">最强（慢一些，效果最好）</option><option value="default">均衡</option><option value="quick">最快（效果会打折）</option></select>
+      <p class="small">实测小模型写出来的提示词明显更平，建议用最强。</p>
+    </div>
+    <div id="sApi">
+      <div class="field"><label for="sBase">接口地址</label><input id="sBase" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="sModel">模型</label><input id="sModel" list="sModels" autocomplete="off" spellcheck="false"><datalist id="sModels"></datalist></div>
+      <div class="field"><label for="sKey">API Key</label><input id="sKey" type="password" autocomplete="off" spellcheck="false"></div>
+      <p class="small" id="sNote"></p>
+      <div class="wtools"><button class="btn2" id="sTest" type="button">测试连接</button><button class="btn2" id="sForget" type="button">删掉这个 Key</button></div>
+      <p class="status" id="sTestOut"></p>
+    </div>
+    <div class="dsec">
+      <h3>改写方式</h3>
+      <label class="swrow"><input type="checkbox" id="sWeb"><span><b>联网搜索</b><small>放大那一步可以联网查当下最新的标杆和叫法。只在用 Anthropic Key 时有效；claude.ai 免 Key 和 DeepSeek 用模型自己的知识加词库。</small></span></label><input type="checkbox" id="sPos" hidden>
+    </div>
+    <div class="dsec">
+      <h3>关于我</h3>
+      <div class="field"><label for="sBg">我的背景</label><textarea id="sBg" rows="3" placeholder="比如：独立游戏开发者，用 Godot 4 做 2D 平台跳跃游戏" aria-describedby="sBgNote"></textarea></div>
+      <p class="small" id="sBgNote">改写时一起发给模型，只在和这句话相关时用来补全受众、技术栈和平台。别写密码、手机号这类信息。</p>
+    </div>
+    <div class="dsec" hidden>
+      <h3>我的偏好</h3>
+      <p class="small">每次改写都照着来。批注时勾「以后都这样」的会自动加进来；取消勾选就暂时不用。</p>
+      <ul class="prefs" id="prefList"></ul>
+      <form class="pform" id="prefForm"><input id="sPrefAdd" maxlength="200" placeholder="加一条，比如：代码注释用中文" autocomplete="off" aria-label="加一条偏好"><button class="btn2" type="submit">加上</button></form>
+      <p class="small" id="prefStats"></p>
+    </div>
+    <div class="dsec">
+      <h3>外观</h3>
+      <div class="field"><label for="sTheme">颜色</label><select id="sTheme"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></div>
+      <label class="swrow"><input type="checkbox" id="sKeys1"><span><b>单键快捷键</b><small>C 复制、E 编辑、S 收藏、[ ] 换版本、/ 回到输入框、? 看全部快捷键。用读屏或语音输入时可以关掉。</small></span></label>
+    </div>
+    <div class="dsec">
+      <h3>数据</h3>
+      <label class="swrow" id="shareRow" hidden><input type="checkbox" id="shareFeedback" autocomplete="off"><span><b>本次打开期间，同步批注到 Claude 页面数据库</b><small>开启后，页面主人和编辑者可以看到已有及新增的批注、整篇意见、关联原话、项目档案、模型和设置、前后两版、复制状态，以及标了「不好」的词。关闭后停止新的同步，已发送的内容不会因此撤回。</small></span></label>
+      <p class="small" id="dataNote">记录、收藏、词本、批注、项目档案、常用组合、Key 都只存在这台浏览器里，换浏览器或清缓存就没了。导出的数据不含 Key。「导出批注」单独导出你批注过的版本和词库里标了「不好」的词，拿去改进词不穷用。每个版本连着原话、用到的项目档案、改写时的设置和模型、改前改后的两版、批注，以及改后那版复制了没有。</p>
+      <div class="wtools"><button class="btn2" id="expFile" type="button">导出成文件</button><button class="btn2" id="expFb" type="button">导出批注</button><button class="btn2" id="expCopy" type="button">复制数据</button><button class="btn2" id="impFile" type="button">从文件导入</button><button class="btn2" id="impPaste" type="button">粘贴导入</button></div>
+      <input type="file" id="impInput" accept=".json,application/json" hidden>
+      <div id="impBox" hidden><textarea id="impText" rows="4" placeholder="把导出的数据粘贴在这里" aria-label="粘贴导入的数据"></textarea><div class="wtools"><button class="btn2" id="impGo" type="button">导入</button></div></div>
+      <p class="status" id="dataOut"></p>
+      <div class="wtools"><button class="btn2" id="clearAll" type="button">清空全部记录、词本和批注</button></div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="drawer" id="dRules" role="dialog" aria-modal="true" aria-labelledby="dRulesT" hidden>
+  <div class="dh"><h2 id="dRulesT">改写规则</h2><button class="x" type="button" data-close aria-label="关闭"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="db">
+    <p class="small">词不穷按下面这份规则调模型：第一遍按「宪法」放大，第二遍按「再推一层」再推；同时附上这一行的标杆、做到顶是什么样和行话参考，还有范例库里的范例。批注时用「批注」或「整篇意见」那段，「行话注释」给结果里的行话配解释。选了项目档案时，原话后面接上那张卡，规则加「背景」那段；开了精炼再加「精炼」那段。想在别处用，可以整段复制。</p>
+    <div class="wtools"><button class="btn2" id="copyRules" type="button">复制规则</button></div>
+          <details class="about" id="about">
+        <summary>词不穷怎么改</summary>
+        <ol class="steps">
+          <li><b>说</b>一句大白话，越随口越好</li>
+          <li><b>推</b>沿你的方向推到顶，再越过一层，用内行的话写出来</li>
+          <li><b>用</b>复制给 Claude、ChatGPT、Cursor 或 Midjourney</li>
+        </ol>
+        <ul class="whyl">
+          <li><b>你的目标只是起点</b>要去月球，写成去宇宙外面。方向不变，高度、量级、终局全部放开。</li>
+          <li><b>野心落在具体的东西上</b>更高的标准、更大的量级、更远的终局、点名要超过的对手，看你的原话用得上哪样用哪样，不靠「极致」「顶级」这类空话。</li>
+          <li><b>往高处推，不往宽处铺</b>补进来的每样东西都要让你那件事更高；不替你另起一件事，不替你编没交代的处境。</li>
+          <li><b>写两遍</b>第一遍写出来，第二遍先删掉另起的事和编出来的处境，再把还被你原话的高度或常识框住的地方推到顶。</li>
+          <li><b>行话从三处来</b>模型自己的知识打底，你审过的词库补准；用 Anthropic Key 时还会联网查当下最新的说法。</li>
+          <li><b>只出一版</b>不分档，不加做法和格式，不替你提要求，复制就能用。</li>
+          <li><b>档案和精炼</b>选一张项目档案，模型照你的项目对准行话、标准和对手，不往提示词里加你没提的事；嫌长就开精炼，篇幅贴着原话，野心不降。</li>
+        </ul>
+        <p class="small">不满意哪句，点那句写意见，只重写那几句，其余一字不动，可以来很多轮。满意的版本点「进范例库」，以后改写照着它的高度来。</p>
+      </details>
+    <details class="license" id="license"><summary>使用许可</summary>
+      <p>可以接单、创作商业作品。禁止卖软件、套壳收费或把它做成付费服务。</p>
+      <div class="terms"><!--@license--></div>
+    </details>
+    <div id="rulesText"></div>
+  </div>
+</div>
+
+<div class="drawer" id="dKeys" role="dialog" aria-modal="true" aria-labelledby="dKeysT" hidden>
+  <div class="dh"><h2 id="dKeysT">快捷键</h2><button class="x" type="button" data-close aria-label="关闭"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="db">
+    <div class="keys" id="keysList"></div>
+  </div>
+</div>
+
+<div class="sheet-scrim" id="annScrim" hidden></div>
+<div class="annpop" id="annPop" role="dialog" aria-label="批注这一句" aria-describedby="annQuote" hidden>
+  <div class="apq" id="annQuote"></div>
+  <ol class="apold" id="annOld"></ol>
+  <div class="chips" id="annTags" role="group" aria-label="哪里不满意"></div>
+  <textarea id="annWhy" rows="2" placeholder="为什么不满意，想要什么样" aria-label="不满意的原因"></textarea>
+  <div class="aprow">
+    <label class="achk" hidden><input type="checkbox" id="annAlways">以后都这样</label>
+    <button class="btn2" id="annSave" type="button">记下<kbd aria-hidden="true">↵</kbd></button>
+    <button class="primary redo" id="annNow" type="button">记下并改</button>
+  </div>
+</div>
+<div class="sheet-scrim" id="posScrim" hidden></div>
+<div class="pospop" id="posPop" role="dialog" aria-label="改定位" hidden>
+  <div class="pphead"><b>定位</b><span class="small" id="pNote"></span></div>
+  <div class="pf"><label for="pWhat">交付物</label><input id="pWhat" maxlength="40" autocomplete="off" placeholder="这次要 AI 交出来的东西，比如：参赛用的项目简介"></div>
+  <div class="pf"><span class="pl" id="pToL">交给</span><div class="seg pseg" id="pTo" role="radiogroup" aria-labelledby="pToL"></div><input id="pTool" maxlength="30" autocomplete="off" placeholder="具体工具，可不填，比如：Claude Code、即梦" aria-label="具体工具"></div>
+  <div class="pf"><span class="pl" id="pDomL">领域</span><div class="pdsel" id="pDomSel"></div><input class="search" id="pDomQ" type="search" placeholder="搜细分领域，比如：简介、运镜" aria-label="搜细分领域"><div class="pdlist" id="pDomList" role="group" aria-labelledby="pDomL"></div><input id="pExt" maxlength="16" autocomplete="off" placeholder="词库外：上面没有贴切的，写个领域名" aria-label="词库外的领域"></div>
+  <div class="pf"><label for="pAud">给谁看</label><input id="pAud" maxlength="30" autocomplete="off" placeholder="读的人或用的地方，比如：大赛评委、小红书"></div>
+  <div class="pf"><span class="pl" id="pStartL">起点</span><div class="seg pseg" id="pStart" role="radiogroup" aria-labelledby="pStartL"></div></div>
+  <div class="aprow"><span class="pkeys"><kbd>Esc</kbd> 取消</span><button class="btn2" id="pCancel" type="button">取消</button><button class="primary redo" id="pGo" type="button">按这个定位重写</button></div>
+</div>
+
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-box" role="dialog" aria-modal="true" aria-label="命令面板">
+    <div class="cmdk-in"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input id="cmdkInput" type="text" placeholder="搜命令、设置、记录或行话…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdkList" aria-autocomplete="list" aria-label="搜命令、设置、记录或行话"><kbd aria-hidden="true">Esc</kbd></div>
+    <div class="cmdk-list" id="cmdkList" role="listbox" aria-label="结果"></div>
+    <div class="cmdk-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd>选择</span><span><kbd>↵</kbd>执行</span><span><kbd>Esc</kbd>关闭</span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="vh" id="sr" role="status" aria-atomic="true"></div>
+
+<script id="meta" type="application/json">/*@rules*/</script>
+<script id="lex" type="application/json">/*@lexicon*/</script>
+<script>/*@app*/</script>
+<script>document.documentElement.classList.remove('boot')</script>
+</body>
+</html>

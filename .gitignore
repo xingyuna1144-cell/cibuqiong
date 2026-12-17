@@ -1,0 +1,14 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+Thumbs.db
+
+# 私人备份、模型配置和个人导出，避免随源码提交
+.env
+.env.*
+/词不穷数据*.json
+/词不穷批注*.json
+/巨野数据*.json

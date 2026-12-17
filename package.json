@@ -1,0 +1,21 @@
+{
+  "name": "cibuqiong",
+  "version": "18.0.0",
+  "private": true,
+  "description": "词不穷｜AI 提示词优化器。把大白话改成能直接发给 AI 的提示词。单个 HTML 文件，自接模型。",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "AI阿星",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "packageManager": "pnpm@10.28.1",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0"
+  }
+}
